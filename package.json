@@ -1,0 +1,9 @@
+{
+  "name": "durasi-transmisi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kalkulator durasi konstruksi saluran transmisi (SUTT/SUTET 2 CCT) dan kebutuhan tim kerja",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durasi konstruksi transmisi</title>
+<meta name="claude:search" content="Kalkulator durasi konstruksi saluran transmisi SUTT 150 kV dan SUTET 275/500 kV: isi jumlah tower per tipe, pondasi, dan tim kerja untuk mendapat durasi dalam hari dan bulan beserta timeline Gantt dan rincian rumus, atau kunci target durasi untuk mendapat jumlah tim minimum. Formulir di kiri, hasil dan jadwal di kanan, dengan tab parameter produktivitas yang bisa diubah. Juga disebut kalkulator jadwal kontrak EPC transmisi atau estimasi kebutuhan tim erection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap head">
+    <div class="ttl">
+      <h1>Durasi konstruksi saluran transmisi</h1>
+      <p>Hitung durasi kontrak dari lingkup pekerjaan dan jumlah tim, atau jumlah tim minimum untuk target durasi. Mengacu pada Pedoman Penyusunan Durasi Konstruksi Pembangunan Saluran Transmisi (Direktorat Manajemen Proyek dan EBT, 2022).</p>
+    </div>
+    <svg class="art" viewBox="0 0 480 170" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="tw" viewBox="0 0 60 150" overflow="visible">
+          <path d="M8 150L24 58L25 10L30 0L35 10L36 58L52 150M11.2 131.6H48.8M14.4 113.2H45.6M17.6 94.8H42.4M20.8 76.4H39.2M24 58H36M24.4 42H35.6M24.7 26H35.3M8 150L48.8 131.6M52 150L11.2 131.6M11.2 131.6L45.6 113.2M48.8 131.6L14.4 113.2M14.4 113.2L42.4 94.8M45.6 113.2L17.6 94.8M17.6 94.8L39.2 76.4M42.4 94.8L20.8 76.4M20.8 76.4L36 58M39.2 76.4L24 58M24 58L35.6 42M36 58L24.4 42M24.4 42L35.3 26M35.6 42L24.7 26M24.7 26L35 10M35.3 26L25 10M25 16H11L25 10M35 16H49L35 10M24.6 32H7L24.7 25M35.4 32H53L35.3 25M24.3 48H11L24.4 41M35.7 48H49L35.6 41M11 16V23M49 16V23M7 32V39M53 32V39M11 48V55M49 48V55" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </symbol>
+      </defs>
+      <path class="hill far" d="M0 150C70 128 150 132 230 140S380 124 480 132V170H0Z"/>
+      <path class="hill near" d="M0 166C90 150 190 156 280 162S420 158 480 160V170H0Z"/>
+      <g class="wire" fill="none">
+        <path d="M0 50Q15.5 58 31 41M0 68Q13.5 75 27 57M0 86Q15.5 92 31 73M0 20Q25 30 50 18"/>
+        <path d="M69 41Q145.7 84.3 222.5 63.6M73 57Q146.4 97.8 219.8 74.5M69 73Q145.7 111.2 222.5 85.4M50 18Q142.7 59 235.4 48"/>
+        <path class="mid" d="M248.3 63.6Q301.8 93.3 355.3 79M251 74.5Q302.2 102.6 353.4 86.7M248.3 85.4Q301.8 111.9 355.3 94.4M235.4 48Q299.9 76 364.4 68"/>
+        <path class="far" d="M373.5 79Q426.8 96.5 480 86M375.4 86.7Q427.7 103.4 480 92M373.5 94.4Q426.8 110.2 480 98M364.4 68Q422.2 84 480 76"/>
+      </g>
+      <use href="#tw" x="20" y="18" width="60" height="150"/>
+      <use class="mid" href="#tw" x="215" y="48" width="40.8" height="102"/>
+      <use class="far" href="#tw" x="350" y="68" width="28.8" height="72"/>
+    </svg>
+  </div>
+  <nav class="wrap tabs" aria-label="Metode perhitungan">
+    <a href="#durasi" id="tab-durasi"><span class="lg">Hitung durasi</span><span class="sm">Durasi</span></a>
+    <a href="#kebutuhan-tim" id="tab-kebutuhan-tim"><span class="lg">Hitung kebutuhan tim</span><span class="sm">Kebutuhan tim</span></a>
+    <a href="#metodologi" id="tab-metodologi"><span class="lg">Parameter &amp; metodologi</span><span class="sm">Metodologi</span></a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="app" id="app">
+    <aside class="side">
+      <section class="card" aria-labelledby="h-lingkup">
+        <div class="card-h">
+          <h2 id="h-lingkup">Data proyek</h2>
+          <div class="mini">
+            <button type="button" id="b-contoh">Isi contoh pedoman</button>
+            <button type="button" id="b-kosong">Kosongkan</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="l-nama">Nama proyek <small>opsional</small></label>
+          <input id="l-nama" type="text" autocomplete="off" data-k="lingkup.nama" placeholder="mis. SUTT 150 kV AB–CD">
+        </div>
+        <div class="field">
+          <span class="lab" id="lab-teg">Tegangan</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lab-teg">
+            <label><input type="radio" name="teg" id="teg-150" value="150" data-k="lingkup.tegangan"><span>SUTT 150 kV</span></label>
+            <label><input type="radio" name="teg" id="teg-275" value="275" data-k="lingkup.tegangan"><span>SUTET 275 kV</span></label>
+            <label><input type="radio" name="teg" id="teg-500" value="500" data-k="lingkup.tegangan"><span>SUTET 500 kV</span></label>
+          </div>
+        </div>
+        <div class="row"><label for="l-kms">Panjang jalur</label><input id="l-kms" type="number" inputmode="decimal" step="any" min="0" data-k="lingkup.kms"><span class="u">kms</span></div>
+        <p class="drv" id="d-kms"></p>
+        <div class="row"><label for="l-mulai">Tanggal efektif kontrak <small>opsional</small></label><input id="l-mulai" class="date" type="date" data-k="lingkup.mulai"><span class="u"></span></div>
+
+        <h3>Pondasi</h3>
+        <div class="row"><label for="l-dangkal">Pondasi dangkal <small>kelas 1–5, 7</small></label><input id="l-dangkal" type="number" inputmode="numeric" step="1" min="0" data-k="lingkup.dangkal"><span class="u">tapak</span></div>
+        <div class="row"><label for="l-dalam">Pondasi dalam <small>bore pile, kelas 6</small></label><input id="l-dalam" type="number" inputmode="numeric" step="1" min="0" data-k="lingkup.dalam"><span class="u">tapak</span></div>
+        <p class="drv" id="d-pondasi"></p>
+
+        <h3>Tower lattice</h3>
+        <div class="row"><label for="l-AA">Tipe AA <small>suspension</small></label><input id="l-AA" type="number" inputmode="numeric" step="1" min="0" data-k="lingkup.tower.AA"><span class="u">tower</span></div>
+        <div class="row"><label for="l-BB">Tipe BB <small>tension 0–10°</small></label><input id="l-BB" type="number" inputmode="numeric" step="1" min="0" data-k="lingkup.tower.BB"><span class="u">tower</span></div>
+        <div class="row"><label for="l-CC">Tipe CC <small>tension 10–30°</small></label><input id="l-CC" type="number" inputmode="numeric" step="1" min="0" data-k="lingkup.tower.CC"><span class="u">tower</span></div>
+        <div class="row"><label for="l-DD">Tipe DD <small>tension 30–60°</small></label><input id="l-DD" type="number" inputmode="numeric" step="1" min="0" data-k="lingkup.tower.DD"><span class="u">tower</span></div>
+        <div class="row"><label for="l-SP">Tower spesial <small>EE, FF, GG, dll.</small></label><input id="l-SP" type="number" inputmode="numeric" step="1" min="0" data-k="lingkup.tower.SP"><span class="u">tower</span></div>
+        <p class="drv" id="d-tower"></p>
+      </section>
+
+      <section class="card" data-v="durasi" aria-labelledby="h-tim">
+        <h2 id="h-tim">Jumlah tim kerja</h2>
+        <div class="row tim"><label for="tim-survey">Tim survey <small>recheck survey</small></label><div class="step"><button type="button" data-step="tim.survey" data-d="-1" aria-label="Kurangi tim survey">−</button><input id="tim-survey" type="number" inputmode="numeric" step="1" min="1" data-k="tim.survey"><button type="button" data-step="tim.survey" data-d="1" aria-label="Tambah tim survey">+</button></div></div>
+        <div class="row tim"><label for="tim-pondasi">Tim pondasi <small>minimal 2 × tim erection</small></label><div class="step"><button type="button" data-step="tim.pondasi" data-d="-1" aria-label="Kurangi tim pondasi">−</button><input id="tim-pondasi" type="number" inputmode="numeric" step="1" min="1" data-k="tim.pondasi"><button type="button" data-step="tim.pondasi" data-d="1" aria-label="Tambah tim pondasi">+</button></div></div>
+        <div class="row tim"><label for="tim-erection">Tim erection <small>penentu utama durasi</small></label><div class="step"><button type="button" data-step="tim.erection" data-d="-1" aria-label="Kurangi tim erection">−</button><input id="tim-erection" type="number" inputmode="numeric" step="1" min="1" data-k="tim.erection"><button type="button" data-step="tim.erection" data-d="1" aria-label="Tambah tim erection">+</button></div></div>
+        <div class="row tim"><label for="tim-stringing">Tim stringing <small>cukup bila mengimbangi erection</small></label><div class="step"><button type="button" data-step="tim.stringing" data-d="-1" aria-label="Kurangi tim stringing">−</button><input id="tim-stringing" type="number" inputmode="numeric" step="1" min="1" data-k="tim.stringing"><button type="button" data-step="tim.stringing" data-d="1" aria-label="Tambah tim stringing">+</button></div></div>
+        <div class="row tim"><label for="tim-finalCheck">Tim final check <small>per section 25 tower</small></label><div class="step"><button type="button" data-step="tim.finalCheck" data-d="-1" aria-label="Kurangi tim final check">−</button><input id="tim-finalCheck" type="number" inputmode="numeric" step="1" min="1" data-k="tim.finalCheck"><button type="button" data-step="tim.finalCheck" data-d="1" aria-label="Tambah tim final check">+</button></div></div>
+      </section>
+
+      <section class="card" data-v="kebutuhan-tim" aria-labelledby="h-target">
+        <h2 id="h-target">Target durasi</h2>
+        <div class="field">
+          <span class="lab" id="lab-tmode">Kunci durasi dalam</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lab-tmode">
+            <label><input type="radio" name="tmode" id="tm-bulan" value="bulan" data-k="target.mode"><span>Bulan</span></label>
+            <label><input type="radio" name="tmode" id="tm-hari" value="hari" data-k="target.mode"><span>Hari</span></label>
+            <label><input type="radio" name="tmode" id="tm-tanggal" value="tanggal" data-k="target.mode"><span>Tanggal ST 1</span></label>
+          </div>
+        </div>
+        <div class="row" id="w-bulan"><label for="tg-bulan">Target durasi</label><input id="tg-bulan" type="number" inputmode="numeric" step="1" min="1" data-k="target.bulan"><span class="u">bulan</span></div>
+        <div class="row" id="w-hari"><label for="tg-hari">Target durasi</label><input id="tg-hari" type="number" inputmode="numeric" step="1" min="1" data-k="target.hari"><span class="u">hari</span></div>
+        <div class="row" id="w-tanggal"><label for="tg-tanggal">Target ST 1 paling lambat</label><input id="tg-tanggal" class="date" type="date" data-k="target.tanggal"><span class="u"></span></div>
+        <p class="drv" id="d-target"></p>
+        <details class="batas">
+          <summary>Batas maksimum tim <small>opsional</small></summary>
+          <p class="drv">Kosongkan bila tidak dibatasi. Berguna untuk menjawab "dengan sumber daya yang ada, paling cepat berapa?"</p>
+          <div class="row"><label for="bt-survey">Tim survey</label><input id="bt-survey" type="number" inputmode="numeric" step="1" min="1" data-k="batas.survey" placeholder="bebas"><span class="u">tim</span></div>
+          <div class="row"><label for="bt-pondasi">Tim pondasi</label><input id="bt-pondasi" type="number" inputmode="numeric" step="1" min="1" data-k="batas.pondasi" placeholder="bebas"><span class="u">tim</span></div>
+          <div class="row"><label for="bt-erection">Tim erection</label><input id="bt-erection" type="number" inputmode="numeric" step="1" min="1" data-k="batas.erection" placeholder="bebas"><span class="u">tim</span></div>
+          <div class="row"><label for="bt-stringing">Tim stringing</label><input id="bt-stringing" type="number" inputmode="numeric" step="1" min="1" data-k="batas.stringing" placeholder="bebas"><span class="u">tim</span></div>
+          <div class="row"><label for="bt-finalCheck">Tim final check</label><input id="bt-finalCheck" type="number" inputmode="numeric" step="1" min="1" data-k="batas.finalCheck" placeholder="bebas"><span class="u">tim</span></div>
+        </details>
+      </section>
+
+      <button type="button" class="sum" id="sum"></button>
+    </aside>
+
+    <section class="out" id="hasil" aria-live="polite">
+      <div data-v="durasi">
+        <div class="hero">
+          <p class="fig"><span class="num" id="r1-hari">–</span> <span class="unit">hari kalender</span></p>
+          <p class="fig"><span class="num" id="r1-bulan">–</span> <span class="unit">bulan</span></p>
+        </div>
+        <p class="meta" id="r1-meta"></p>
+        <p class="status" id="r1-status"></p>
+        <p class="formula" id="r1-formula"></p>
+        <div class="gantt" id="r1-gantt" role="img" aria-label="Timeline pekerjaan"></div>
+        <ul class="cek" id="r1-cek"></ul>
+        <h3>Pengaruh menambah 1 tim</h3>
+        <div class="eff" id="r1-eff"></div>
+        <h3>Rincian perhitungan</h3>
+        <div class="scroll"><table class="stack rinci" id="r1-tabel"></table></div>
+        <div class="act">
+          <button type="button" class="pri" id="b-salin1">Salin ringkasan</button>
+          <button type="button" id="b-cetak1">Cetak</button>
+        </div>
+      </div>
+
+      <div data-v="kebutuhan-tim">
+        <p class="meta" id="r2-target"></p>
+        <div id="r2-ok">
+          <h2 class="lead">Tim minimum yang dibutuhkan</h2>
+          <div class="teams" id="r2-tim"></div>
+          <p class="status" id="r2-status"></p>
+          <div class="act">
+            <button type="button" class="pri" id="b-terapkan">Pakai di Hitung durasi</button>
+            <button type="button" id="b-salin2">Salin ringkasan</button>
+          </div>
+          <p class="formula" id="r2-formula"></p>
+          <div class="gantt" id="r2-gantt" role="img" aria-label="Timeline pekerjaan dengan garis target"></div>
+          <h3>Alternatif: tambah tim erection</h3>
+          <p class="drv">Setiap baris adalah kombinasi minimum untuk jumlah tim erection tersebut dan tetap memenuhi target.</p>
+          <div class="scroll"><table class="stack alt" id="r2-alt"></table></div>
+          <ul class="cek" id="r2-cek"></ul>
+        </div>
+        <div id="r2-no" class="nope"></div>
+        <p class="drv">Urutan pencarian: tim erection paling sedikit dulu (sumber daya terberat), lalu tim pondasi = maksimum dari 2 × tim erection dan syarat C − (B − B′) ≥ 0, tim stringing secukupnya agar mengimbangi erection, lalu tim survey dan final check sesedikit mungkin untuk sisa waktu.</p>
+      </div>
+      <p class="err" id="r-err" hidden></p>
+    </section>
+  </div>
+
+  <div class="doc" id="doc" data-v="metodologi">
+    <section aria-labelledby="h-rumus">
+      <h2 id="h-rumus">Rumus pedoman</h2>
+      <p class="formula big">Durasi konstruksi = A + B + (C − (B − B′)) + D′ + E + F + G + H</p>
+      <dl class="defs">
+        <dt>A</dt><dd>Pekerjaan persiapan: kick off meeting + mobilisasi tenaga kerja + recheck survey ⌈jumlah tower × produktivitas survey / tim survey⌉ + approval drawing.</dd>
+        <dt>B</dt><dd>Pondasi termasuk langsir: (pondasi dangkal / tim pondasi) × produktivitas dangkal + (pondasi dalam / tim pondasi) × produktivitas dalam.</dd>
+        <dt>B′</dt><dd>Jeda menunggu fabrikasi dan mobilisasi tower ke site (120 hari), dihitung sejak pondasi dimulai. Erection mulai setelah B′.</dd>
+        <dt>C</dt><dd>Erection termasuk langsir: Σ (jumlah tower tipe i / tim erection) × produktivitas erection tipe i.</dd>
+        <dt>D</dt><dd>Stringing termasuk persiapan, saging dan finishing: ((jumlah tower / 25) / tim stringing) × produktivitas stringing. Satu section = 25 tower.</dd>
+        <dt>D′</dt><dd>Sisa satu section stringing setelah erection selesai (60 hari), berapa pun jumlah tim stringing.</dd>
+        <dt>E</dt><dd>Final check: ((jumlah tower / 25) / tim final check) × produktivitas final check.</dd>
+        <dt>F, G, H</dt><dd>Penerbitan RLB, energize (1×24 jam), dan penerbitan ST 1 / TOC.</dd>
+      </dl>
+      <p>Setiap komponen dibulatkan ke atas ke hari penuh, lalu bulan = ⌈hari / 30⌉, sama seperti contoh pedoman. Semua hari adalah hari kalender. Asumsi pedoman: kontrak EPC 2 CCT langsung efektif setelah ditandatangani, perijinan dan pembebasan lahan mengikuti kebutuhan konstruksi, dan durasi akhir boleh di-adjust untuk hal khusus yang belum masuk formula.</p>
+    </section>
+
+    <section aria-labelledby="h-catatan">
+      <h2 id="h-catatan">Lima hal di pedoman yang memengaruhi hasil</h2>
+      <ol class="notes">
+        <li><b>Produktivitas recheck survey tidak konsisten.</b> Rumus A tertulis tanpa faktor produktivitas, padahal Tabel 3–5 mencantumkan 0,25 hari/tower/tim dan baris rincian contoh memakai A = 35. Kotak "Form Hasil" (Gambar 3, 5, 7) justru setara 1 hari/tower/tim (A = 53), sehingga totalnya 18 hari lebih panjang: 530, 655 dan 790 hari, bukan 512, 637 dan 772. Untuk SUTET 500 kV ini mengubah hasil dari 26 menjadi 27 bulan. Aplikasi memakai 0,25 sesuai tabel; pilihan di bagian Parameter menyamakannya dengan Form Hasil.</li>
+        <li><b>Rumus menulis "+ D", contoh menjumlahkan D′.</b> Penjumlahan contoh memakai 60 hari (D′), bukan D = 119 hari. Aplikasi mengikuti contoh: total memakai D′, sedangkan D ditampilkan sebagai informasi dan untuk memeriksa kecukupan tim stringing.</li>
+        <li><b>Jumlah tim pondasi tidak mengubah total durasi.</b> A + B + (C − (B − B′)) sama dengan A + B′ + C, jadi B saling menghapus. Tim pondasi hanya menentukan kelayakan: C − (B − B′) tidak boleh negatif dan tim pondasi minimal 2 × tim erection. Hal yang sama berlaku untuk tim stringing karena total memakai D′ yang tetap. Tuas durasi yang nyata adalah tim erection, lalu final check dan survey.</li>
+        <li><b>Panjang jalur tidak masuk rumus.</b> Durasi digerakkan oleh jumlah tower per tipe dan jumlah pondasi. Panjang jalur (kmr = kms / 2 untuk 2 CCT) hanya informasi; aplikasi menampilkan span rata-rata sebagai cek kewajaran input.</li>
+        <li><b>Pemeriksaan tambahan di luar pedoman.</b> Karena tim stringing tidak memengaruhi total, aplikasi memeriksa apakah stringing mampu mengimbangi erection (D ≤ C, atau satu tim per section). Aplikasi juga memberi tanda bila jumlah tim melebihi jumlah tower atau section, karena formula membagi beban secara rata.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-param">
+      <div class="card-h">
+        <h2 id="h-param">Parameter</h2>
+        <button type="button" id="b-reset">Kembalikan ke nilai pedoman</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="p-form"> <span>Samakan dengan Form Hasil pedoman: recheck survey 1 hari/tower/tim untuk semua tegangan (contoh menjadi 530/655/790 hari)</span></label>
+      <h3>Produktivitas tim kerja <small>Tabel 3, 4, 5</small></h3>
+      <div class="scroll">
+        <table class="ptab">
+          <thead><tr><th>Item pekerjaan</th><th>150 kV</th><th>275 kV</th><th>500 kV</th><th>Satuan</th></tr></thead>
+          <tbody>
+            <tr><td>Recheck survey</td><td><input id="p-150-survey" type="number" step="any" min="0" data-k="params.produktivitas.150.survey" aria-label="Recheck survey 150 kV"></td><td><input id="p-275-survey" type="number" step="any" min="0" data-k="params.produktivitas.275.survey" aria-label="Recheck survey 275 kV"></td><td><input id="p-500-survey" type="number" step="any" min="0" data-k="params.produktivitas.500.survey" aria-label="Recheck survey 500 kV"></td><td>hari/tower/tim</td></tr>
+            <tr><td>Pondasi dangkal</td><td><input id="p-150-dangkal" type="number" step="any" min="0" data-k="params.produktivitas.150.dangkal" aria-label="Pondasi dangkal 150 kV"></td><td><input id="p-275-dangkal" type="number" step="any" min="0" data-k="params.produktivitas.275.dangkal" aria-label="Pondasi dangkal 275 kV"></td><td><input id="p-500-dangkal" type="number" step="any" min="0" data-k="params.produktivitas.500.dangkal" aria-label="Pondasi dangkal 500 kV"></td><td>hari/pondasi/tim</td></tr>
+            <tr><td>Pondasi dalam (bore pile)</td><td><input id="p-150-dalam" type="number" step="any" min="0" data-k="params.produktivitas.150.dalam" aria-label="Pondasi dalam 150 kV"></td><td><input id="p-275-dalam" type="number" step="any" min="0" data-k="params.produktivitas.275.dalam" aria-label="Pondasi dalam 275 kV"></td><td><input id="p-500-dalam" type="number" step="any" min="0" data-k="params.produktivitas.500.dalam" aria-label="Pondasi dalam 500 kV"></td><td>hari/pondasi/tim</td></tr>
+            <tr><td>Erection tower AA</td><td><input id="p-150-AA" type="number" step="any" min="0" data-k="params.produktivitas.150.AA" aria-label="Erection AA 150 kV"></td><td><input id="p-275-AA" type="number" step="any" min="0" data-k="params.produktivitas.275.AA" aria-label="Erection AA 275 kV"></td><td><input id="p-500-AA" type="number" step="any" min="0" data-k="params.produktivitas.500.AA" aria-label="Erection AA 500 kV"></td><td>hari/tower/tim</td></tr>
+            <tr><td>Erection tower BB</td><td><input id="p-150-BB" type="number" step="any" min="0" data-k="params.produktivitas.150.BB" aria-label="Erection BB 150 kV"></td><td><input id="p-275-BB" type="number" step="any" min="0" data-k="params.produktivitas.275.BB" aria-label="Erection BB 275 kV"></td><td><input id="p-500-BB" type="number" step="any" min="0" data-k="params.produktivitas.500.BB" aria-label="Erection BB 500 kV"></td><td>hari/tower/tim</td></tr>
+            <tr><td>Erection tower CC</td><td><input id="p-150-CC" type="number" step="any" min="0" data-k="params.produktivitas.150.CC" aria-label="Erection CC 150 kV"></td><td><input id="p-275-CC" type="number" step="any" min="0" data-k="params.produktivitas.275.CC" aria-label="Erection CC 275 kV"></td><td><input id="p-500-CC" type="number" step="any" min="0" data-k="params.produktivitas.500.CC" aria-label="Erection CC 500 kV"></td><td>hari/tower/tim</td></tr>
+            <tr><td>Erection tower DD</td><td><input id="p-150-DD" type="number" step="any" min="0" data-k="params.produktivitas.150.DD" aria-label="Erection DD 150 kV"></td><td><input id="p-275-DD" type="number" step="any" min="0" data-k="params.produktivitas.275.DD" aria-label="Erection DD 275 kV"></td><td><input id="p-500-DD" type="number" step="any" min="0" data-k="params.produktivitas.500.DD" aria-label="Erection DD 500 kV"></td><td>hari/tower/tim</td></tr>
+            <tr><td>Erection tower spesial</td><td><input id="p-150-SP" type="number" step="any" min="0" data-k="params.produktivitas.150.SP" aria-label="Erection spesial 150 kV"></td><td><input id="p-275-SP" type="number" step="any" min="0" data-k="params.produktivitas.275.SP" aria-label="Erection spesial 275 kV"></td><td><input id="p-500-SP" type="number" step="any" min="0" data-k="params.produktivitas.500.SP" aria-label="Erection spesial 500 kV"></td><td>hari/tower/tim</td></tr>
+            <tr><td>Stringing</td><td><input id="p-150-stringing" type="number" step="any" min="0" data-k="params.produktivitas.150.stringing" aria-label="Stringing 150 kV"></td><td><input id="p-275-stringing" type="number" step="any" min="0" data-k="params.produktivitas.275.stringing" aria-label="Stringing 275 kV"></td><td><input id="p-500-stringing" type="number" step="any" min="0" data-k="params.produktivitas.500.stringing" aria-label="Stringing 500 kV"></td><td>hari/section/tim</td></tr>
+            <tr><td>Final check</td><td><input id="p-150-finalCheck" type="number" step="any" min="0" data-k="params.produktivitas.150.finalCheck" aria-label="Final check 150 kV"></td><td><input id="p-275-finalCheck" type="number" step="any" min="0" data-k="params.produktivitas.275.finalCheck" aria-label="Final check 275 kV"></td><td><input id="p-500-finalCheck" type="number" step="any" min="0" data-k="params.produktivitas.500.finalCheck" aria-label="Final check 500 kV"></td><td>hari/section/tim</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Durasi tetap <small>Tabel 6 dan asumsi rumus</small></h3>
+      <div class="fixed">
+        <div class="row"><label for="x-kom">Kick off meeting</label><input id="x-kom" type="number" step="1" min="0" data-k="params.tetap.kom"><span class="u">hari</span></div>
+        <div class="row"><label for="x-mobilisasi">Mobilisasi tenaga kerja</label><input id="x-mobilisasi" type="number" step="1" min="0" data-k="params.tetap.mobilisasi"><span class="u">hari</span></div>
+        <div class="row"><label for="x-approval">Approval drawing</label><input id="x-approval" type="number" step="1" min="0" data-k="params.tetap.approval"><span class="u">hari</span></div>
+        <div class="row"><label for="x-jeda">B′ jeda fabrikasi tower</label><input id="x-jeda" type="number" step="1" min="0" data-k="params.tetap.jeda"><span class="u">hari</span></div>
+        <div class="row"><label for="x-rlb">F · RLB</label><input id="x-rlb" type="number" step="1" min="0" data-k="params.tetap.rlb"><span class="u">hari</span></div>
+        <div class="row"><label for="x-energize">G · Energize</label><input id="x-energize" type="number" step="1" min="0" data-k="params.tetap.energize"><span class="u">hari</span></div>
+        <div class="row"><label for="x-st1">H · Penerbitan ST 1</label><input id="x-st1" type="number" step="1" min="0" data-k="params.tetap.st1"><span class="u">hari</span></div>
+        <div class="row"><label for="x-towerPerSection">Tower per section</label><input id="x-towerPerSection" type="number" step="1" min="1" data-k="params.tetap.towerPerSection"><span class="u">tower</span></div>
+        <div class="row"><label for="x-hariPerBulan">Hari per bulan</label><input id="x-hariPerBulan" type="number" step="1" min="1" data-k="params.tetap.hariPerBulan"><span class="u">hari</span></div>
+      </div>
+      <p class="drv">D′ selalu sama dengan produktivitas stringing satu section, jadi tidak diisi terpisah. Parameter tersimpan di browser ini.</p>
+    </section>
+
+    <section aria-labelledby="h-verif">
+      <h2 id="h-verif">Hasil aplikasi sama dengan contoh pedoman</h2>
+      <p>Contoh hal. 21–25: 64,64 kms, 99 tower (AA 52, BB 30, CC 15, DD 2), pondasi 80 dangkal dan 19 bore pile, tim survey 4, pondasi 11, erection 5, stringing 2, final check 2. Dihitung ulang dengan parameter bawaan pedoman, tidak terpengaruh perubahan parameter di atas.</p>
+      <div class="scroll"><table class="stack" id="t-verif"></table></div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>Referensi: Pedoman Penyusunan Durasi Konstruksi Pembangunan Saluran Transmisi pada Direktorat Manajemen Proyek dan Energi Baru Terbarukan, 2022 (DOK REV 0), Bab II. Hasil adalah acuan perencanaan durasi kontrak dengan catatan jumlah tim minimal seperti pada isian; durasi akhir dapat di-adjust untuk hal khusus yang belum masuk formula.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-t"></span><button type="button" id="b-undo">Batalkan</button></div>
+<dialog id="dlg">
+  <p>Salin teks berikut secara manual:</p>
+  <textarea id="dlg-t" rows="12" readonly></textarea>
+  <form method="dialog"><button class="pri">Tutup</button></form>
+</dialog>
+
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
