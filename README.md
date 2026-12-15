@@ -13,7 +13,18 @@ Dua metode:
 
 ## Cara pakai
 
-Buka `index.html` di browser. Tidak perlu instalasi atau server. Isian dan parameter tersimpan di browser.
+Versi web: **https://matucup.github.io/Durasi/** (setelah GitHub Pages diaktifkan, lihat di bawah).
+
+Atau buka `index.html` langsung di browser. Tidak perlu instalasi atau server. Isian dan parameter tersimpan di browser.
+
+### Mengaktifkan GitHub Pages (sekali saja)
+
+1. Buka **Settings → Pages** di repository ini.
+2. Pada **Build and deployment → Source**, pilih **Deploy from a branch**.
+3. Pilih branch tempat aplikasi berada (saat ini `claude/kind-brown-27y9w3`, atau `main` bila sudah di-merge), folder **/ (root)**, lalu **Save**.
+4. Tunggu 1–2 menit sampai situs aktif di `https://matucup.github.io/Durasi/`.
+
+Berkas `.nojekyll` membuat GitHub menyajikan berkas apa adanya tanpa diproses Jekyll.
 
 ## Rumus
 
